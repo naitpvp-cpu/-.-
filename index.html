@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование: Информационные технологии в профессиональной деятельности</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Информационные технологии в экономике</h1>
+            <p class="subtitle">Тренажер для подготовки к тестированию (4 варианта по 25 вопросов)</p>
+        </header>
+
+        <!-- Экран настроек -->
+        <section id="setup-screen" class="card">
+            <h2>Параметры тестирования</h2>
+            
+            <div class="form-group">
+                <label class="group-label">1. Выберите вариант:</label>
+                <div class="variant-grid" id="variant-selector">
+                    <button type="button" class="variant-btn active" data-variant="1">Вариант 1</button>
+                    <button type="button" class="variant-btn" data-variant="2">Вариант 2</button>
+                    <button type="button" class="variant-btn" data-variant="3">Вариант 3</button>
+                    <button type="button" class="variant-btn" data-variant="4">Вариант 4</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="group-label">2. Режим проверки ответов:</label>
+                <div class="radio-group">
+                    <label class="radio-card">
+                        <input type="radio" name="check-mode" value="immediate" checked>
+                        <div class="radio-content">
+                            <span class="radio-title">Показывать ответ сразу</span>
+                            <span class="radio-desc">Подсветка правильного и неправильного варианта сразу после выбора</span>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="check-mode" value="end">
+                        <div class="radio-content">
+                            <span class="radio-title">Проверка в конце теста</span>
+                            <span class="radio-desc">Режим экзамена: итоговый балл и разбор ошибок после завершения всех вопросов</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="group-label">3. Дополнительно:</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="shuffle-questions">
+                        <span>Перемешать вопросы</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="shuffle-options">
+                        <span>Перемешать варианты ответов</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" id="start-btn" class="btn btn-primary btn-large">Начать тест</button>
+        </section>
+
+        <!-- Экран прохождения теста -->
+        <section id="quiz-screen" class="card hidden">
+            <div class="quiz-top-bar">
+                <span class="badge" id="current-variant-badge">Вариант 1</span>
+                <span class="progress-text" id="progress-text">Вопрос 1 из 25</span>
+                <button type="button" id="exit-btn" class="btn btn-ghost btn-sm">Выйти в меню</button>
+            </div>
+
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar" style="width: 4%;"></div>
+            </div>
+
+            <div class="question-block">
+                <h3 id="question-text" class="question-title">Текст вопроса</h3>
+                <div id="options-list" class="options-list"></div>
+                <div id="feedback-box" class="feedback-box hidden"></div>
+            </div>
+
+            <div class="quiz-controls">
+                <button type="button" id="prev-btn" class="btn btn-secondary" disabled>← Назад</button>
+                <button type="button" id="next-btn" class="btn btn-primary">Далее →</button>
+                <button type="button" id="finish-btn" class="btn btn-success hidden">Завершить тест</button>
+            </div>
+
+            <div class="question-nav-wrapper">
+                <div class="nav-label">Навигация по вопросам:</div>
+                <div id="question-nav" class="question-nav"></div>
+            </div>
+        </section>
+
+        <!-- Экран результатов -->
+        <section id="result-screen" class="card hidden">
+            <div class="result-header">
+                <h2>Результаты тестирования</h2>
+                <div class="score-circle">
+                    <span id="score-percent">0%</span>
+                </div>
+                <p id="score-summary" class="score-summary">Вы ответили правильно на 0 из 25 вопросов</p>
+                <p id="grade-text" class="grade-text"></p>
+            </div>
+
+            <div class="result-actions">
+                <button type="button" id="retry-btn" class="btn btn-primary">Пройти вариант заново</button>
+                <button type="button" id="back-to-menu-btn" class="btn btn-secondary">Выбрать другой вариант</button>
+            </div>
+
+            <div class="review-section">
+                <div class="review-header">
+                    <h3>Разбор ответов</h3>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="only-errors-toggle">
+                        <span>Показать только ошибки</span>
+                    </label>
+                </div>
+                <div id="review-list" class="review-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
